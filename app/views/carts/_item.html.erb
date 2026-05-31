@@ -1,0 +1,22 @@
+<div id="<%= dom_id(item.product, :cart_item) %>" class="grid gap-4 rounded-lg border border-stone-200 bg-white p-4 shadow-sm sm:grid-cols-[112px_minmax(0,1fr)]">
+  <%= image_tag item.product.image_url, alt: item.product.name, class: "aspect-square w-full rounded bg-stone-100 object-cover sm:w-28" %>
+
+  <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div>
+      <h2 class="font-bold text-stone-950"><%= link_to item.product.name, product_path(item.product), data: { turbo_frame: "_top" }, class: "hover:underline" %></h2>
+      <p class="mt-1 text-sm text-stone-500"><%= item.product.short_description %></p>
+      <p class="mt-2 text-sm font-semibold text-stone-950"><%= format_price(item.product.price_cents) %></p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-3">
+      <%= form_with url: cart_item_path(item.product), method: :patch, class: "flex items-center overflow-hidden rounded border border-stone-200 bg-stone-50" do |form| %>
+        <%= form.number_field :quantity, value: item.quantity, min: 0, max: item.product.inventory_count, class: "h-10 w-20 border-0 bg-transparent text-center text-sm font-semibold text-stone-950 focus:ring-0", onchange: "this.form.requestSubmit()" %>
+        <%= form.submit "Update", class: "sr-only" %>
+      <% end %>
+
+      <p id="<%= dom_id(item.product, :cart_item_total) %>" class="min-w-20 text-right text-sm font-bold text-stone-950"><%= format_price(item.subtotal_cents) %></p>
+
+      <%= button_to "Remove", cart_item_path(item.product), method: :delete, class: "text-sm font-semibold text-stone-500 underline-offset-4 transition hover:text-stone-950 hover:underline" %>
+    </div>
+  </div>
+</div>

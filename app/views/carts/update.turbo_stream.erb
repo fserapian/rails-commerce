@@ -1,0 +1,11 @@
+<%= turbo_stream.replace "cart_count", partial: "carts/count" %>
+<%= turbo_stream.replace "cart_drawer", partial: "carts/drawer", locals: { cart: current_cart } %>
+<%= turbo_stream.replace "flash", partial: "shared/flash" %>
+<%= turbo_stream.replace "cart" do %>
+  <%= turbo_frame_tag "cart" do %>
+    <%= render "carts/cart", cart: current_cart %>
+  <% end %>
+<% end %>
+<%= turbo_stream.append "flash" do %>
+  <script>window.dispatchEvent(new CustomEvent("cart:open"))</script>
+<% end %>

@@ -9,10 +9,19 @@
         <p class="whitespace-nowrap text-sm font-bold text-stone-950"><%= format_price(product.price_cents) %></p>
       </div>
       <p class="line-clamp-2 text-sm leading-6 text-stone-500"><%= product.short_description %></p>
-      <div class="flex items-center justify-between">
+      <div class="flex items-center justify-between gap-3">
         <%= inventory_badge(product) %>
         <span class="text-sm font-semibold text-stone-950 transition group-hover:translate-x-1">View</span>
       </div>
     </div>
   <% end %>
+
+  <div class="border-t border-stone-100 p-5 pt-4">
+    <%= button_to cart_items_path(product_id: product.id),
+      method: :post,
+      disabled: !product.in_stock?,
+      class: "w-full rounded bg-stone-950 px-4 py-3 text-xs font-bold uppercase tracking-[0.16em] text-white transition hover:bg-stone-800 disabled:cursor-not-allowed disabled:bg-stone-300" do %>
+      <%= product.in_stock? ? "Add to cart" : "Sold out" %>
+    <% end %>
+  </div>
 </article>

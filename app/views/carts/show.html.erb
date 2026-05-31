@@ -1,0 +1,13 @@
+<% content_for :title, "Your Cart" %>
+
+<div class="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+  <div>
+    <p class="text-sm font-semibold uppercase tracking-[0.2em] text-stone-500">Checkout preview</p>
+    <h1 class="mt-2 text-3xl font-black tracking-tight text-stone-950 sm:text-4xl">Your cart</h1>
+  </div>
+  <%= link_to "Continue shopping", products_path, class: "text-sm font-semibold text-stone-600 transition hover:text-stone-950" %>
+</div>
+
+<%= turbo_frame_tag "cart" do %>
+  <%= render "carts/cart", cart: current_cart %>
+<% end %>

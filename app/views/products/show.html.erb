@@ -35,8 +35,11 @@
       </div>
     </dl>
 
-    <button class="mt-8 w-full rounded bg-stone-950 px-5 py-4 text-sm font-bold uppercase tracking-[0.18em] text-white transition hover:bg-stone-800 disabled:cursor-not-allowed disabled:bg-stone-300" <%= "disabled" unless @product.in_stock? %>>
+    <%= button_to cart_items_path(product_id: @product.id),
+      method: :post,
+      disabled: !@product.in_stock?,
+      class: "mt-8 w-full rounded bg-stone-950 px-5 py-4 text-sm font-bold uppercase tracking-[0.18em] text-white transition hover:bg-stone-800 disabled:cursor-not-allowed disabled:bg-stone-300" do %>
       <%= @product.in_stock? ? "Add to cart" : "Sold out" %>
-    </button>
+    <% end %>
   </div>
 </article>

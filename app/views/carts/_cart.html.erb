@@ -1,0 +1,11 @@
+<% if cart.empty? %>
+  <%= render "carts/empty" %>
+<% else %>
+  <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
+    <div class="space-y-4">
+      <%= render partial: "carts/item", collection: cart.line_items, as: :item %>
+    </div>
+
+    <%= render "carts/totals", cart: cart %>
+  </div>
+<% end %>
