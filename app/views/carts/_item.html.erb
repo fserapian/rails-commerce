@@ -10,8 +10,9 @@
 
     <div class="flex flex-wrap items-center gap-3">
       <%= form_with url: cart_item_path(item.product), method: :patch, class: "flex items-center overflow-hidden rounded border border-stone-200 bg-stone-50" do |form| %>
-        <%= form.number_field :quantity, value: item.quantity, min: 0, max: item.product.inventory_count, class: "h-10 w-20 border-0 bg-transparent text-center text-sm font-semibold text-stone-950 focus:ring-0", onchange: "this.form.requestSubmit()" %>
-        <%= form.submit "Update", class: "sr-only" %>
+        <%= form.label :quantity, "Quantity", class: "sr-only" %>
+        <%= form.number_field :quantity, value: item.quantity, min: 0, max: item.product.inventory_count, aria: { label: "Quantity" }, class: "h-10 w-20 border-0 bg-transparent text-center text-sm font-semibold text-stone-950 focus:ring-0" %>
+        <%= form.submit "Update", class: "h-10 border-l border-stone-200 px-3 text-xs font-bold uppercase tracking-[0.12em] text-stone-600 transition hover:bg-white hover:text-stone-950" %>
       <% end %>
 
       <p id="<%= dom_id(item.product, :cart_item_total) %>" class="min-w-20 text-right text-sm font-bold text-stone-950"><%= format_price(item.subtotal_cents) %></p>
