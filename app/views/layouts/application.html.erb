@@ -23,8 +23,38 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
-    <main class="container mx-auto mt-28 px-5 flex">
+  <body class="min-h-screen bg-stone-50 text-stone-950 antialiased">
+    <header class="sticky top-0 z-30 border-b border-stone-200/80 bg-white/90 backdrop-blur">
+      <nav class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+        <%= link_to root_path, class: "flex items-center gap-3" do %>
+          <span class="flex h-10 w-10 items-center justify-center rounded bg-stone-950 text-sm font-black text-white">RC</span>
+          <span>
+            <span class="block text-sm font-black uppercase tracking-[0.22em] text-stone-950">Rails Commerce</span>
+            <span class="hidden text-xs text-stone-500 sm:block">Premium apparel, built with Rails</span>
+          </span>
+        <% end %>
+
+        <div class="flex items-center gap-4 text-sm font-medium text-stone-600">
+          <%= link_to "Shop", products_path, class: "hidden transition hover:text-stone-950 sm:inline" %>
+          <a href="#" class="group relative inline-flex items-center gap-2 rounded-full border border-stone-200 bg-white px-4 py-2 text-stone-900 shadow-sm transition hover:border-stone-300 hover:shadow">
+            <span>Cart</span>
+            <span id="cart_count" class="inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-stone-950 px-2 text-xs font-bold text-white">0</span>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <% if flash.any? %>
+      <div class="mx-auto mt-6 max-w-7xl px-4 sm:px-6 lg:px-8">
+        <% flash.each do |type, message| %>
+          <div class="rounded-lg border px-4 py-3 text-sm shadow-sm <%= type.to_s == "alert" ? "border-rose-200 bg-rose-50 text-rose-700" : "border-emerald-200 bg-emerald-50 text-emerald-700" %>">
+            <%= message %>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+
+    <main class="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       <%= yield %>
     </main>
   </body>
