@@ -1,17 +1,23 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+hoodie:
+  name: Everyday Hoodie
+  short_description: Midweight fleece hoodie
+  description: A soft hoodie for cool mornings and late-night coding sessions.
+  price_cents: 6800
+  inventory_count: 3
+  image_url: https://images.unsplash.com/photo-1556821840-3a63f95609a7
 
-one:
-  name: MyString
-  short_description: MyString
-  description: MyText
-  price_cents: 1
-  inventory_count: 1
-  image_url: MyString
+tee:
+  name: Boxy Tee
+  short_description: Heavyweight cotton tee
+  description: A sturdy tee with a relaxed fit.
+  price_cents: 3200
+  inventory_count: 12
+  image_url: https://images.unsplash.com/photo-1521572163474-6864f9cf17ab
 
-two:
-  name: MyString
-  short_description: MyString
-  description: MyText
-  price_cents: 1
-  inventory_count: 1
-  image_url: MyString
+sold_out_jacket:
+  name: Archive Jacket
+  short_description: Weather-resistant shell
+  description: A sold-out shell jacket for testing unavailable products.
+  price_cents: 12800
+  inventory_count: 0
+  image_url: https://images.unsplash.com/photo-1543076447-215ad9ba6923
