@@ -28,6 +28,17 @@ class CartTest < ActiveSupport::TestCase
     assert cart.empty?
   end
 
+  test "clears all items" do
+    cart = Cart.new
+    cart.add(products(:hoodie), 2)
+    cart.add(products(:tee), 1)
+
+    cart.clear
+
+    assert cart.empty?
+    assert_equal({}, cart.to_h)
+  end
+
   test "calculates count, subtotal, and total" do
     cart = Cart.new
     cart.add(products(:hoodie), 2)

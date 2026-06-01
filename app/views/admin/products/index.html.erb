@@ -1,0 +1,59 @@
+<% content_for :title, "Admin Products" %>
+
+<div class="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+  <div>
+    <p class="text-sm font-semibold uppercase tracking-[0.2em] text-stone-500">Admin</p>
+    <h1 class="mt-2 text-3xl font-black tracking-tight text-stone-950 sm:text-4xl">Products</h1>
+  </div>
+  <div class="flex flex-wrap gap-3">
+    <%= link_to "View shop", products_path, class: "rounded border border-stone-200 bg-white px-4 py-3 text-sm font-bold text-stone-600 transition hover:border-stone-300 hover:text-stone-950" %>
+    <%= link_to "New product", new_admin_product_path, class: "rounded bg-stone-950 px-4 py-3 text-sm font-bold text-white transition hover:bg-stone-800" %>
+  </div>
+</div>
+
+<div class="overflow-hidden rounded-lg border border-stone-200 bg-white shadow-sm">
+  <div class="overflow-x-auto">
+    <table class="min-w-full divide-y divide-stone-200 text-sm">
+      <thead class="bg-stone-50 text-left text-xs font-bold uppercase tracking-[0.16em] text-stone-500">
+        <tr>
+          <th class="px-5 py-4">Product</th>
+          <th class="px-5 py-4">Price</th>
+          <th class="px-5 py-4">Inventory</th>
+          <th class="px-5 py-4">Status</th>
+          <th class="px-5 py-4 text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-stone-100">
+        <% @products.each do |product| %>
+          <tr>
+            <td class="px-5 py-4">
+              <div class="flex items-center gap-4">
+                <%= image_tag product.image_url, alt: product.name, class: "h-14 w-14 rounded bg-stone-100 object-cover" %>
+                <div>
+                  <p class="font-bold text-stone-950"><%= product.name %></p>
+                  <p class="mt-1 max-w-md text-stone-500"><%= product.short_description %></p>
+                </div>
+              </div>
+            </td>
+            <td class="whitespace-nowrap px-5 py-4 font-semibold text-stone-950"><%= format_price(product.price_cents) %></td>
+            <td class="whitespace-nowrap px-5 py-4 text-stone-600"><%= product.inventory_count %></td>
+            <td class="whitespace-nowrap px-5 py-4"><%= inventory_badge(product) %></td>
+            <td class="px-5 py-4">
+              <div class="flex justify-end gap-3">
+                <%= link_to "Edit", edit_admin_product_path(product), class: "font-semibold text-stone-600 underline-offset-4 transition hover:text-stone-950 hover:underline" %>
+                <%= button_to "Delete", admin_product_path(product), method: :delete, class: "font-semibold text-rose-600 underline-offset-4 transition hover:text-rose-700 hover:underline" %>
+              </div>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+
+  <% if @products.empty? %>
+    <div class="p-10 text-center">
+      <h2 class="text-lg font-bold text-stone-950">No products yet</h2>
+      <p class="mt-2 text-sm text-stone-500">Create the first product to fill the storefront catalog.</p>
+    </div>
+  <% end %>
+</div>

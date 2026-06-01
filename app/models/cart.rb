@@ -29,6 +29,10 @@ class Cart
     @items.delete(product.id.to_s)
   end
 
+  def clear
+    @items.clear
+  end
+
   def quantity_for(product)
     @items.fetch(product.id.to_s, 0)
   end

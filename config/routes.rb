@@ -2,8 +2,13 @@ Rails.application.routes.draw do
   root "products#index"
 
   resources :products, only: %i[index show]
-  resource :cart, only: :show
+  resource :cart, only: %i[show destroy]
   resources :cart_items, only: %i[create update destroy], param: :product_id
+
+  namespace :admin do
+    root "home#index"
+    resources :products
+  end
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
